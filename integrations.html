@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrations — FlowChat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="integrations.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-shell">
+  <aside class="sidebar">
+    <a href="index.html" class="logo" style="padding:0 12px 20px;display:flex">
+      <span class="logo-mark"><i class="ti ti-message-bolt"></i></span> FlowChat
+    </a>
+    <div class="sb-group">
+      <div class="sb-label">Main</div>
+      <a class="sb-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Overview</a>
+      <a class="sb-item" href="flows.html"><i class="ti ti-bolt"></i> Flows <span class="sb-badge">12</span></a>
+      <a class="sb-item" href="excel-sync.html"><i class="ti ti-table"></i> Excel sync</a>
+      <a class="sb-item" href="#"><i class="ti ti-photo"></i> Media library</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Channels</div>
+      <a class="sb-item" href="#">📸 Instagram</a>
+      <a class="sb-item" href="#">📘 Facebook</a>
+      <a class="sb-item" href="#">💬 WhatsApp</a>
+      <a class="sb-item" href="#">🎵 TikTok</a>
+      <a class="sb-item" href="#">📺 YouTube</a>
+      <a class="sb-item" href="#">📱 SMS</a>
+      <a class="sb-item" href="#">📧 Email</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Tools</div>
+      <a class="sb-item active" href="integrations.html"><i class="ti ti-plug-connected"></i> Integrations</a>
+      <a class="sb-item" href="#"><i class="ti ti-chart-line"></i> Analytics</a>
+      <a class="sb-item" href="#"><i class="ti ti-settings"></i> Settings</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title">Integrations</div>
+        <div class="dash-subtitle">Connect FlowChat to ManyChat, your store, and your AI provider.</div>
+      </div>
+    </div>
+
+    <div class="api-card">
+      <div class="api-card-head">
+        <div class="api-icon">🔑</div>
+        <div>
+          <h3>Your API keys</h3>
+          <p>These connect FlowChat to outside services. Keys are masked and stored securely.</p>
+        </div>
+      </div>
+      <div class="api-row">
+        <label>Claude (Anthropic) API key</label>
+        <div class="api-input-wrap">
+          <input type="password" value="sk-ant-api03-••••••••••••••••" id="claudeKey">
+          <button class="btn btn-outline btn-sm" data-reveal="claudeKey">Show</button>
+        </div>
+      </div>
+      <div class="api-row">
+        <label>ManyChat API token</label>
+        <div class="api-input-wrap">
+          <input type="password" value="mc-token-••••••••••••" id="mcKey">
+          <button class="btn btn-outline btn-sm" data-reveal="mcKey">Show</button>
+        </div>
+      </div>
+      <div class="api-row">
+        <label>Webhook URL (give this to ManyChat)</label>
+        <div class="api-input-wrap">
+          <input type="text" value="https://flowchat.app/webhook/a1b2c3d4" readonly id="webhookUrl">
+          <button class="btn btn-outline btn-sm" id="copyWebhook">Copy</button>
+        </div>
+      </div>
+      <button class="btn btn-primary">Save changes</button>
+    </div>
+
+    <h3 class="connected-heading">Connected apps</h3>
+    <div class="connect-grid">
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#EEEDFE">💬</div>
+          <span class="status status-live">Connected</span>
+        </div>
+        <h4>ManyChat</h4>
+        <p>Receives trigger words from Instagram, Messenger, and WhatsApp conversations and forwards them to FlowChat.</p>
+        <button class="btn btn-outline btn-block">Manage</button>
+      </div>
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#EEEDFE">🤖</div>
+          <span class="status status-live">Connected</span>
+        </div>
+        <h4>Claude AI</h4>
+        <p>Powers smart, on-brand auto-replies across every channel using your business context.</p>
+        <button class="btn btn-outline btn-block">Manage</button>
+      </div>
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#EAF3DE">📊</div>
+          <span class="status status-live">Connected</span>
+        </div>
+        <h4>Excel / Google Sheets</h4>
+        <p>Your store data lives here. Trigger words update rows automatically in real time.</p>
+        <button class="btn btn-outline btn-block">Manage</button>
+      </div>
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#E6F1FB">🛒</div>
+          <span class="status status-soon">Not connected</span>
+        </div>
+        <h4>Shopify</h4>
+        <p>Sync inventory and orders directly with your storefront when a trigger fires.</p>
+        <button class="btn btn-primary btn-block">Connect</button>
+      </div>
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#FAEEDA">⚡</div>
+          <span class="status status-soon">Not connected</span>
+        </div>
+        <h4>Zapier</h4>
+        <p>Pipe FlowChat events into 5,000+ other apps without writing code.</p>
+        <button class="btn btn-primary btn-block">Connect</button>
+      </div>
+
+      <div class="connect-card">
+        <div class="connect-top">
+          <div class="connect-icon" style="background:#FBEAF0">💳</div>
+          <span class="status status-soon">Not connected</span>
+        </div>
+        <h4>Stripe</h4>
+        <p>Accept payments and trigger flows on successful checkout or subscription events.</p>
+        <button class="btn btn-primary btn-block">Connect</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script src="integrations.js"></script>
+</body>
+</html>

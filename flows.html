@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flows — FlowChat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="flows.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-shell">
+  <aside class="sidebar">
+    <a href="index.html" class="logo" style="padding:0 12px 20px;display:flex">
+      <span class="logo-mark"><i class="ti ti-message-bolt"></i></span> FlowChat
+    </a>
+    <div class="sb-group">
+      <div class="sb-label">Main</div>
+      <a class="sb-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Overview</a>
+      <a class="sb-item active" href="flows.html"><i class="ti ti-bolt"></i> Flows <span class="sb-badge">12</span></a>
+      <a class="sb-item" href="excel-sync.html"><i class="ti ti-table"></i> Excel sync</a>
+      <a class="sb-item" href="#"><i class="ti ti-photo"></i> Media library</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Channels</div>
+      <a class="sb-item" href="#">📸 Instagram</a>
+      <a class="sb-item" href="#">📘 Facebook</a>
+      <a class="sb-item" href="#">💬 WhatsApp</a>
+      <a class="sb-item" href="#">🎵 TikTok</a>
+      <a class="sb-item" href="#">📺 YouTube</a>
+      <a class="sb-item" href="#">📱 SMS</a>
+      <a class="sb-item" href="#">📧 Email</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Tools</div>
+      <a class="sb-item" href="integrations.html"><i class="ti ti-plug-connected"></i> Integrations</a>
+      <a class="sb-item" href="#"><i class="ti ti-chart-line"></i> Analytics</a>
+      <a class="sb-item" href="#"><i class="ti ti-settings"></i> Settings</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title">Flows</div>
+        <div class="dash-subtitle">Every automation, across every channel, in one place.</div>
+      </div>
+      <button class="btn btn-primary" id="newFlowBtn"><i class="ti ti-plus"></i> New flow</button>
+    </div>
+
+    <!-- New flow builder (hidden by default) -->
+    <div class="builder-card" id="builderCard" style="display:none">
+      <h3>Create a new flow</h3>
+      <div class="builder-row">
+        <div class="builder-field">
+          <label>Flow name</label>
+          <input type="text" id="flowName" placeholder="e.g. Discount code reply">
+        </div>
+        <div class="builder-field">
+          <label>Channel</label>
+          <select id="flowChannel">
+            <option>Instagram</option>
+            <option>TikTok</option>
+            <option>Facebook</option>
+            <option>WhatsApp</option>
+            <option>YouTube</option>
+            <option>SMS</option>
+            <option>Email</option>
+          </select>
+        </div>
+        <div class="builder-field">
+          <label>Trigger word</label>
+          <input type="text" id="flowTrigger" placeholder="e.g. DISCOUNT">
+        </div>
+      </div>
+      <div class="builder-field" style="margin-bottom:14px">
+        <label>Reply message</label>
+        <textarea id="flowReply" rows="3" placeholder="What should FlowChat say when this trigger fires?"></textarea>
+      </div>
+      <div class="builder-row">
+        <label class="check-row"><input type="checkbox" id="flowAttachImage"> Attach a photo</label>
+        <label class="check-row"><input type="checkbox" id="flowExcel"> Update Excel sheet</label>
+        <label class="check-row"><input type="checkbox" id="flowAI"> Use Claude AI to personalize reply</label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn btn-primary" id="saveFlowBtn">Save flow</button>
+        <button class="btn btn-outline" id="cancelFlowBtn">Cancel</button>
+      </div>
+    </div>
+
+    <div class="flows-table-card">
+      <table class="flows-table" id="flowsTable">
+        <thead>
+          <tr>
+            <th>Flow</th>
+            <th>Channel</th>
+            <th>Trigger</th>
+            <th>Fired today</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="flowsBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script src="flows.js"></script>
+</body>
+</html>

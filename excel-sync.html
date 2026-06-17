@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Sync — FlowChat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="excel-sync.css">
+</head>
+<body class="dash-body">
+
+<div class="dash-shell">
+  <aside class="sidebar">
+    <a href="index.html" class="logo" style="padding:0 12px 20px;display:flex">
+      <span class="logo-mark"><i class="ti ti-message-bolt"></i></span> FlowChat
+    </a>
+    <div class="sb-group">
+      <div class="sb-label">Main</div>
+      <a class="sb-item" href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Overview</a>
+      <a class="sb-item" href="flows.html"><i class="ti ti-bolt"></i> Flows <span class="sb-badge">12</span></a>
+      <a class="sb-item active" href="excel-sync.html"><i class="ti ti-table"></i> Excel sync</a>
+      <a class="sb-item" href="#"><i class="ti ti-photo"></i> Media library</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Channels</div>
+      <a class="sb-item" href="#">📸 Instagram</a>
+      <a class="sb-item" href="#">📘 Facebook</a>
+      <a class="sb-item" href="#">💬 WhatsApp</a>
+      <a class="sb-item" href="#">🎵 TikTok</a>
+      <a class="sb-item" href="#">📺 YouTube</a>
+      <a class="sb-item" href="#">📱 SMS</a>
+      <a class="sb-item" href="#">📧 Email</a>
+    </div>
+    <div class="sb-group">
+      <div class="sb-label">Tools</div>
+      <a class="sb-item" href="integrations.html"><i class="ti ti-plug-connected"></i> Integrations</a>
+      <a class="sb-item" href="#"><i class="ti ti-chart-line"></i> Analytics</a>
+      <a class="sb-item" href="#"><i class="ti ti-settings"></i> Settings</a>
+    </div>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-header">
+      <div>
+        <div class="dash-title">Excel store sync</div>
+        <div class="dash-subtitle">Connect a trigger word to automatically update this sheet — then sync it back to your store.</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline" id="exportBtn"><i class="ti ti-download"></i> Export .xlsx</button>
+        <button class="btn btn-primary" id="addRowBtn"><i class="ti ti-plus"></i> Add row</button>
+      </div>
+    </div>
+
+    <!-- Trigger word config -->
+    <div class="trigger-config">
+      <div class="trigger-row">
+        <div class="trigger-field">
+          <label>Trigger word</label>
+          <input type="text" id="triggerWord" value="ORDER" placeholder="e.g. ORDER">
+        </div>
+        <div class="trigger-field">
+          <label>Connected from</label>
+          <select id="sourceSelect">
+            <option>ManyChat</option>
+            <option>Instagram DM</option>
+            <option>WhatsApp</option>
+            <option>SMS (Twilio)</option>
+          </select>
+        </div>
+        <div class="trigger-field">
+          <label>Action on trigger</label>
+          <select id="actionSelect">
+            <option value="reduce">Reduce stock by 1</option>
+            <option value="add">Add new row</option>
+            <option value="mark">Mark row as "Sold"</option>
+          </select>
+        </div>
+        <div class="trigger-field" style="flex:0 0 auto">
+          <label>&nbsp;</label>
+          <div class="trigger-status">
+            <span class="live-dot"></span> Listening for "<span id="triggerLabel">ORDER</span>"
+          </div>
+        </div>
+      </div>
+      <p class="trigger-hint"><i class="ti ti-info-circle"></i> When ManyChat detects this word in a customer message, it calls FlowChat's webhook, which updates this sheet automatically and (optionally) syncs to Shopify.</p>
+    </div>
+
+    <!-- Simulate trigger -->
+    <div class="sim-bar">
+      <input type="text" id="simInput" placeholder='Simulate an incoming message, e.g. "I want to ORDER the Blue Hoodie"'>
+      <button class="btn btn-primary" id="simBtn"><i class="ti ti-send"></i> Send test trigger</button>
+    </div>
+    <div id="simLog"></div>
+
+    <!-- Spreadsheet -->
+    <div class="sheet-card">
+      <table class="sheet-table" id="sheetTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="sheetBody">
+        </tbody>
+      </table>
+    </div>
+    <p class="sheet-footnote">Cells are editable — click any value to change it. Changes save automatically and would sync to your real Excel file or Google Sheet via the connected integration.</p>
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script src="excel-sync.js"></script>
+</body>
+</html>

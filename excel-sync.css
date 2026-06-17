@@ -1,0 +1,40 @@
+/* ===== Excel Sync Styles ===== */
+.trigger-config{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 22px;margin-bottom:18px}
+.trigger-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.trigger-field{flex:1;min-width:160px}
+.trigger-field label{display:block;font-size:12px;color:var(--text-secondary);font-weight:600;margin-bottom:6px}
+.trigger-field input,.trigger-field select{width:100%;padding:9px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-size:14px;font-family:var(--font-sans);background:var(--bg-page)}
+.trigger-field input:focus,.trigger-field select:focus{outline:2px solid var(--purple);outline-offset:1px}
+.trigger-status{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--green);white-space:nowrap;padding:9px 14px;background:var(--green-light);border-radius:var(--radius-md)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.trigger-hint{font-size:12px;color:var(--text-tertiary);display:flex;align-items:center;gap:6px}
+.trigger-hint i{font-size:14px}
+
+.sim-bar{display:flex;gap:10px;margin-bottom:14px}
+.sim-bar input{flex:1;padding:11px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-size:14px;font-family:var(--font-sans)}
+.sim-bar input:focus{outline:2px solid var(--purple);outline-offset:1px}
+
+#simLog{margin-bottom:18px}
+.sim-result{display:flex;align-items:flex-start;gap:10px;background:var(--purple-light);border:1px solid #CECBF6;border-radius:var(--radius-md);padding:12px 16px;font-size:13px;color:var(--purple-dark);margin-bottom:8px;animation:slideIn .2s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.sim-result i{font-size:16px;margin-top:1px}
+
+.sheet-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.sheet-table{width:100%;border-collapse:collapse;font-size:13px}
+.sheet-table th{text-align:left;padding:12px 16px;background:var(--bg-secondary);font-weight:700;font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--border)}
+.sheet-table td{padding:11px 16px;border-bottom:1px solid var(--border)}
+.sheet-table tr:last-child td{border-bottom:none}
+.sheet-table tr:hover{background:var(--bg-page)}
+.cell-editable{cursor:text;border-radius:4px;padding:4px 6px;display:inline-block;min-width:30px}
+.cell-editable:hover{background:var(--bg-secondary)}
+.cell-editable:focus{outline:2px solid var(--purple);background:var(--bg-page)}
+.cell-editable.flash{animation:flashUpdate 1s ease}
+@keyframes flashUpdate{0%{background:#FAC775}100%{background:transparent}}
+.pill-status{font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px}
+.pill-instock{background:var(--green-light);color:var(--green)}
+.pill-low{background:var(--amber-light);color:var(--amber)}
+.pill-sold{background:#FCEBEB;color:#A32D2D}
+.row-delete{background:none;border:none;color:var(--text-tertiary);cursor:pointer;font-size:16px}
+.row-delete:hover{color:#A32D2D}
+.sheet-footnote{font-size:12px;color:var(--text-tertiary);margin-top:12px}

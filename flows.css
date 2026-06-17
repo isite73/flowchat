@@ -1,0 +1,19 @@
+/* ===== Flows Styles ===== */
+.builder-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:24px}
+.builder-card h3{font-size:16px;font-weight:700;margin-bottom:18px}
+.builder-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;align-items:flex-end}
+.builder-field{flex:1;min-width:160px}
+.builder-field label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.builder-field input,.builder-field select,.builder-field textarea{width:100%;padding:9px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-md);font-size:14px;font-family:var(--font-sans);background:var(--bg-page)}
+.builder-field textarea{resize:vertical}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-primary);cursor:pointer}
+.check-row input{width:16px;height:16px;cursor:pointer}
+
+.flows-table-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.flows-table{width:100%;border-collapse:collapse;font-size:13px}
+.flows-table th{text-align:left;padding:12px 16px;background:var(--bg-secondary);font-weight:700;font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--border)}
+.flows-table td{padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+.flows-table tr:last-child td{border-bottom:none}
+.flows-table tr:hover{background:var(--bg-page)}
+.flow-name-cell{display:flex;align-items:center;gap:10px;font-weight:600}
+.trigger-tag{display:inline-block;background:var(--purple-light);color:var(--purple-dark);font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;font-family:var(--font-sans)}
